@@ -106,3 +106,23 @@ jobs:
         with:
           version: "~> v2"
           args: build --snapshot --clean
+
+  # The one CI check the main ruleset requires (ADR-0007). Naming each matrix
+  # leg in the ruleset would tie it to the matrix; this job passes only when
+  # every job it needs succeeded. `!cancelled()` runs it after a failed or
+  # runner-cancelled job, yet not in a run that a newer push superseded.
+  result:
+    name: CI result
+    if: ${{ !cancelled() }}
+    needs: [lint, test, build]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every CI job succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        shell: bash
+        run: |
+          echo "needs: $RESULTS"
+          for r in $RESULTS; do
+            [ "$r" = success ] || { echo "::error::a CI job ended as $r"; exit 1; }
+          done

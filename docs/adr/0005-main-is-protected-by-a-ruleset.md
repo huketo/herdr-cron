@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted — 2026-09-02. Amends the second half of [ADR-0004](0004-release-pr-checks-are-never-approved.md)'s decision: `main` is no longer unprotected, but the prohibition on required status checks that ADR-0004 derived stands unchanged and is now enforced by the shape of this ruleset. No `docs/spec/` decision covers it — this is a decision about how this repository accepts changes, not about the product.
+Amended by [ADR-0007](0007-release-please-uses-a-github-app-token.md) — 2026-12-01: the ruleset gains a `required_status_checks` rule for `CI result` and `PR title`, which this ADR forbade while ADR-0004 held. The three rules below stand unchanged. Originally accepted — 2026-09-02. Amends the second half of [ADR-0004](0004-release-pr-checks-are-never-approved.md)'s decision: `main` is no longer unprotected, but the prohibition on required status checks that ADR-0004 derived stands unchanged and is now enforced by the shape of this ruleset. No `docs/spec/` decision covers it — this is a decision about how this repository accepts changes, not about the product.
 
 ## Context
 

@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted — 2026-09-02. No `docs/spec/` decision covers it: this is a decision about how this repository releases itself, not about the product. It governs [`.github/workflows/release.yml`](../../.github/workflows/release.yml) and is documented for contributors in [`CONTRIBUTING.md`](../../CONTRIBUTING.md) §"How releases work".
+Superseded by [ADR-0007](0007-release-please-uses-a-github-app-token.md) — 2026-12-01: `release-please` now authenticates as a GitHub App, so release-PR checks run and `main` requires them. Originally accepted — 2026-09-02. No `docs/spec/` decision covers it: this is a decision about how this repository releases itself, not about the product. It governs [`.github/workflows/release.yml`](../../.github/workflows/release.yml) and is documented for contributors in [`CONTRIBUTING.md`](../../CONTRIBUTING.md) §"How releases work".
 
 ## Context
 
