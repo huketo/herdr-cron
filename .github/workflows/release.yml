@@ -18,23 +18,35 @@ jobs:
   release-please:
     name: Release PR
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      pull-requests: write
+    # Every write goes through the App token below, not GITHUB_TOKEN.
+    permissions: {}
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
       tag_name: ${{ steps.release.outputs.tag_name }}
       version: ${{ steps.release.outputs.version }}
     steps:
+      # A GitHub App installation token, because GitHub holds every run on a
+      # pull request that GITHUB_TOKEN created or updated for manual approval,
+      # so the release PR's checks would never run (ADR-0007).
+      - uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-issues: write
+
       - uses: googleapis/release-please-action@v5
         id: release
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ steps.app-token.outputs.token }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
-  # Stage 2: build and attach the artifacts. Runs in the same workflow run as
-  # the tagging step because a GITHUB_TOKEN-created tag does not start new runs.
+  # Stage 2: build and attach the artifacts, in the same workflow run as the
+  # tagging step so the release is built from the outputs that created it. No
+  # workflow listens for tag pushes.
   goreleaser:
     name: Build artifacts
     needs: release-please

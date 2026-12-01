@@ -161,26 +161,31 @@ Releases are fully automated; nobody tags by hand.
    `LICENSE`, `herdr-plugin.toml` and `skills/`, and appends the archives plus
    `checksums.txt` to that release.
 
-The release workflow needs no secret beyond the built-in `GITHUB_TOKEN`. There is no
-Homebrew tap and no Scoop bucket: the archives on the Releases page, `go install`, and
-the Herdr plugin are the three distribution channels.
+There is no Homebrew tap and no Scoop bucket: the archives on the Releases page,
+`go install`, and the Herdr plugin are the three distribution channels.
 
-### The release PR's checks are red, and that is expected
+### The release credential
 
-`CI` and `Commitlint` never run on a release PR. `release-please` authors it with the
-built-in `GITHUB_TOKEN`, and GitHub creates the resulting `pull_request` runs in an
-**approval-required** state that nobody approves, so they sit until the merge finalises
-them as failures with zero jobs and no logs. A red X there means *never ran*, not
-*failed*; the absence of logs is how to tell them apart. Do not go looking for the lint
-rule that rejected `chore(main): release X.Y.Z` — `commitlint.config.mjs` ignores that
-subject by design.
+`release-please` authenticates as a GitHub App installed on this repository only, not
+with the built-in `GITHUB_TOKEN`. GitHub holds every workflow run on a pull request that
+`GITHUB_TOKEN` created or updated until someone approves it, so a release PR authored
+that way would never run its checks
+([ADR-0007](docs/adr/0007-release-please-uses-a-github-app-token.md)). The release PR
+therefore runs `CI` and `Commitlint` like any other pull request, and it has to pass the
+same required checks as any other pull request.
 
-Merge the release PR anyway. The push-event `CI` and `Commitlint` runs on `main` cover
-the release commit one commit later, including `internal/cli/release_test.go`, which is
-what would catch a version bump that left the three `release-please`-owned version
-literals disagreeing. See
-[ADR-0004](docs/adr/0004-release-pr-checks-are-never-approved.md) for the evidence and
-for why `main` must stay free of required status checks while this holds.
+The App has three repository permissions, Contents, Pull requests and Issues, all read
+and write, and no webhook. Its client ID is the Actions variable
+`RELEASE_APP_CLIENT_ID` and its private key is the Actions secret
+`RELEASE_APP_PRIVATE_KEY`. To rotate the key, generate a new one on the App's settings
+page, replace the secret, and delete the old key there:
+
+```sh
+gh secret set RELEASE_APP_PRIVATE_KEY < new-key.pem
+```
+
+`goreleaser` still uploads with the built-in `GITHUB_TOKEN`, because it only writes to
+this repository's own release.
 
 ### Where the version lives
 
@@ -251,10 +256,13 @@ herdr plugin unlink huketo.herdr-cron
 ## Opening a pull request
 
 `main` is protected by a repository ruleset: a direct push is refused with `GH013`, the
-branch cannot be force-pushed or deleted, and **squash is the only merge method**. No
-approval and no status check is required — a solo maintainer can merge their own pull
-request, and a required check would deadlock every release
-([ADR-0005](docs/adr/0005-main-is-protected-by-a-ruleset.md)).
+branch cannot be force-pushed or deleted, and **squash is the only merge method**
+([ADR-0005](docs/adr/0005-main-is-protected-by-a-ruleset.md)). No approval is required,
+so a solo maintainer can land their own pull request, but two status checks are:
+`CI result`, which passes only when every `CI` job passed, and `PR title`
+([ADR-0007](docs/adr/0007-release-please-uses-a-github-app-token.md)). If GitHub could
+not start a job, for example a macOS job that waited for a runner until it was
+cancelled, re-run the failed jobs instead of working around the check.
 
 - Branch from `main`.
 - Keep the change focused; one logical change per PR.
