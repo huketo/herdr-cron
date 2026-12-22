@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.4.1](https://github.com/huketo/herdr-cron/compare/v0.4.0...v0.4.1) (2026-12-22)
+
+
+### Bug fixes
+
+* **tui:** keep m, ? and q in the help bar at any width ([#45](https://github.com/huketo/herdr-cron/issues/45)) ([68f7292](https://github.com/huketo/herdr-cron/commit/68f72924cefa9c57f1774e2bcf1742687a0f1178)), refs [#43](https://github.com/huketo/herdr-cron/issues/43)
+* **tui:** make y copy on the job list and detail, and x cancel on the run history ([#46](https://github.com/huketo/herdr-cron/issues/46)) ([619fc88](https://github.com/huketo/herdr-cron/commit/619fc88b075c97bc4cece0156a50f03c0066b4dc)), refs [#44](https://github.com/huketo/herdr-cron/issues/44)
+
+
+### Documentation
+
+* record a TUI demo and split the reference out of the README ([#48](https://github.com/huketo/herdr-cron/issues/48)) ([5be8589](https://github.com/huketo/herdr-cron/commit/5be858984257c4020b3c83a93f31a519add18005))
+
 ## [0.4.0](https://github.com/huketo/herdr-cron/compare/v0.3.0...v0.4.0) (2026-12-22)
 
 
