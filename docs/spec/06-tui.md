@@ -542,7 +542,9 @@ to be unscrollable while `tab` was already advertised in the help bar.
 help is one line, `?` expands to full help. Inapplicable bindings MUST be disabled with
 `key.WithDisabled()` rather than omitted from `ShortHelp`, since `Enabled()` already excludes them
 ([R] §4.2). `Quit`, `Help`, and `MouseMode` always show. The rows reserved for `pane.help` are the
-rendered help's own height, so full help never runs off the bottom of the screen.
+rendered help's own height, so full help never runs off the bottom of the screen. When the terminal
+is too narrow, other hints are dropped to make room for those three: from the end of the line in
+short help, and whole columns from the left, movement first, in full help.
 
 ## 6. Mouse mode toggle and copy
 

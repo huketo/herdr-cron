@@ -70,6 +70,10 @@ func DefaultKeyMap() KeyMap {
 	}
 }
 
+// alwaysShown is how many bindings at the end of ShortHelp a narrow terminal must not cut:
+// MouseMode, Help and Quit.
+const alwaysShown = 3
+
 // ShortHelp implements help.KeyMap for the one-line footer. Quit, Help and MouseMode are
 // always among them, since they are the only way out of a frame where the mouse is dead
 // (docs/spec/06-tui.md §5).
