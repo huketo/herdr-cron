@@ -5,7 +5,7 @@ Output docs/media/demo.gif
 Set Shell "bash"
 Set FontSize 17
 Set Width 1280
-Set Height 600
+Set Height 680
 Set Padding 20
 Set CursorBlink false
 Set TypingSpeed 60ms
@@ -49,7 +49,7 @@ Type "n"
 Sleep 700ms
 Type "Stand-up"
 Tab 3
-Type "0 9 * * 1-5"
+Type@15ms "0 9 * * 1-5"
 Wait+Screen /repeats; next .*09:00/
 Sleep 1500ms
 Ctrl+S
