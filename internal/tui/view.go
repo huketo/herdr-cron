@@ -3,6 +3,7 @@ package tui
 import (
 	"fmt"
 	"image"
+	"slices"
 	"strings"
 	"time"
 
@@ -730,9 +731,28 @@ func (m *Model) renderFooter() string {
 	return m.renderHelp()
 }
 
+// renderHelp makes room for MouseMode, Help and Quit, which end both help views, by
+// dropping other hints. help.Model alone cuts from the end, so it would drop those first.
 func (m *Model) renderHelp() string {
-	m.help.ShowAll = m.showFullHelp
-	return m.help.View(m.keys.forScreen(m.screen))
+	keys := m.keys.forScreen(m.screen)
+	unbounded := m.help
+	unbounded.SetWidth(0)
+
+	if m.showFullHelp {
+		// Movement goes first: it is the column a reader can best guess.
+		columns := keys.FullHelp()
+		for len(columns) > 1 && lipgloss.Width(unbounded.FullHelpView(columns)) > m.width {
+			columns = columns[1:]
+		}
+		return m.help.FullHelpView(columns)
+	}
+
+	hints := keys.ShortHelp()
+	for len(hints) > alwaysShown && lipgloss.Width(unbounded.ShortHelpView(hints)) > m.width {
+		last := len(hints) - alwaysShown - 1
+		hints = slices.Delete(hints, last, last+1)
+	}
+	return m.help.ShortHelpView(hints)
 }
 
 func pauseLabel(v JobView) string {

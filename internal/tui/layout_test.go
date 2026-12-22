@@ -292,7 +292,7 @@ func TestHelpBarKeepsTheWayOutOnScreen(t *testing.T) {
 	for _, tc := range []struct {
 		width int
 		full  bool
-	}{{110, false}, {110, true}, {80, true}} {
+	}{{110, false}, {110, true}, {80, false}, {80, true}, {60, false}, {60, true}, {minWidth, false}, {minWidth, true}} {
 		for _, sc := range screens {
 			t.Run(fmt.Sprintf("%s/width=%d/full=%v", sc.name, tc.width, tc.full), func(t *testing.T) {
 				m := newSized(t, tc.width, height)
