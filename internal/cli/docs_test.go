@@ -90,13 +90,13 @@ func TestDocsInvokeRealCommandsWithTheirOwnFlags(t *testing.T) {
 	}
 }
 
-// TestReadmeCoversEveryCommand keeps the reference section honest. SKILL.md is
+// TestGuideCoversEveryCommand keeps the reference section honest. SKILL.md is
 // deliberately narrower — it documents only the agent-facing subset — so the
-// coverage half of the guard applies to the README alone.
-func TestReadmeCoversEveryCommand(t *testing.T) {
+// coverage half of the guard applies to the guide alone.
+func TestGuideCoversEveryCommand(t *testing.T) {
 	t.Parallel()
 
-	for _, doc := range []string{"README.md", "README.ko.md"} {
+	for _, doc := range []string{filepath.Join("docs", "guide.md"), filepath.Join("docs", "guide.ko.md")} {
 		text, ok := readDoc(t, doc)
 		if !ok {
 			continue
@@ -126,6 +126,8 @@ func documentedFiles(t *testing.T) []string {
 	files := []string{
 		"README.md",
 		"README.ko.md",
+		filepath.Join("docs", "guide.md"),
+		filepath.Join("docs", "guide.ko.md"),
 		"CONTRIBUTING.md",
 		"CONTEXT.md",
 		filepath.Join("skills", "herdr-cron", "SKILL.md"),
