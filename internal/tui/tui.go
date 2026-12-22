@@ -6,6 +6,7 @@
 package tui
 
 import (
+	"encoding/json"
 	"fmt"
 	"image"
 	"os"
@@ -455,6 +456,8 @@ func (m *Model) keyJobs(msg tea.KeyPressMsg) tea.Cmd {
 		return m.runNow(m.cursorJob())
 	case key.Matches(msg, m.keys.Cancel):
 		return m.cancelRun(m.cursorJob())
+	case key.Matches(msg, m.keys.Copy):
+		return m.copyJobID(m.cursorJob())
 	case key.Matches(msg, m.keys.Delete):
 		m.openDeleteModal(m.cursorJob())
 		return nil
@@ -508,6 +511,8 @@ func (m *Model) keyDetail(msg tea.KeyPressMsg) tea.Cmd {
 		return m.runNow(m.selected)
 	case key.Matches(msg, m.keys.Cancel):
 		return m.cancelRun(m.selected)
+	case key.Matches(msg, m.keys.Copy):
+		return m.copyJobJSON(m.selected)
 	case key.Matches(msg, m.keys.Delete):
 		m.openDeleteModal(m.selected)
 		return nil
@@ -528,6 +533,8 @@ func (m *Model) keyRuns(msg tea.KeyPressMsg) tea.Cmd {
 		return nil
 	case key.Matches(msg, m.keys.RunNow):
 		return m.runNow(m.selected)
+	case key.Matches(msg, m.keys.Cancel):
+		return m.cancelRun(m.selected)
 	case key.Matches(msg, m.keys.Copy):
 		return m.copyOutput()
 	case key.Matches(msg, m.keys.Follow):
@@ -633,6 +640,32 @@ func (m *Model) copyJobText(id string, prompt bool) tea.Cmd {
 	}
 	m.setStatus("copied the job name to the clipboard")
 	return tea.SetClipboard(orID(v.Job.Name, v.Job.ID))
+}
+
+func (m *Model) copyJobID(id string) tea.Cmd {
+	if id == "" {
+		return nil
+	}
+	m.setStatus("copied the job id to the clipboard")
+	return tea.SetClipboard(id)
+}
+
+// copyJobJSON copies what `job get` reports as result.job, which carries the effective
+// enabled state rather than the one jobs.yaml authored.
+func (m *Model) copyJobJSON(id string) tea.Cmd {
+	v, ok := m.snap.Job(id)
+	if !ok {
+		return nil
+	}
+	job := *v.Job
+	job.Enabled, job.EnabledSource = v.Enabled, v.EnabledSource
+	b, err := json.MarshalIndent(job, "", "  ")
+	if err != nil {
+		m.setStatus("✗ " + err.Error())
+		return nil
+	}
+	m.setStatus("copied the job as JSON to the clipboard")
+	return tea.SetClipboard(string(b))
 }
 
 func (m *Model) copyOutput() tea.Cmd {

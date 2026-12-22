@@ -515,12 +515,12 @@ One `KeyMap` struct of `key.Binding` values built with
 | `ToggleEnabled` | `space` | `space enable/disable` | 1, 2 | click `row.<id>.toggle` / `btn.job.pause` |
 | `RunNow` | `r` | `r run now` | 1, 2, 3 | click `row.<id>.run` / `btn.job.run` / `btn.rerun` |
 | `Cancel` | `x` | `x cancel run` | 1, 2, 3 | — (destructive; no button) |
-| `Delete` | `d` | `d delete` | 2 | click `btn.job.delete` |
+| `Delete` | `d` | `d delete` | 1, 2 | click `btn.job.delete` |
 | `NewJob` | `n` | `n new job` | 1 | — (the form is keyboard-only, §2.5) |
 | `Edit` | `e` | `e edit` | 1, 2 | — (the form is keyboard-only, §2.5) |
 | `Sort` | `s` | `s sort: next run/id` | 1 | — |
 | `CopyJobName` / `CopyPrompt` | `c` / `C` | `c copy name · C copy prompt` | 1, 2 | — |
-| `Copy` / `Follow` | `y` / `F` | `y copy · F follow` | 3 | click `btn.copy` / — |
+| `Copy` / `Follow` | `y` / `F` | `y copy id` / `y copy JSON` / `y copy output` by screen (§6.3) · `F follow` | 1, 2, 3 / 3 | click `btn.copy` (3) / — |
 | `Filter` / `Reload` | `/` / `ctrl+r` | `/ filter · ctrl+r reload` | 1 / 1, 2, 3 | click the filter field / — |
 | `MouseMode` | `m` | `m mouse: on` / `m mouse: off` | all | click `hdr.mouse`, only while mouse is on (§6.2) |
 | `Help` | `?` | `? help` | all | click `pane.help` |
@@ -577,7 +577,8 @@ or modal state. It is the one binding always available.
 Copying MUST NOT depend on the user disabling the mouse. v2 has first-class clipboard commands —
 `tea.SetClipboard` (`[BT clipboard.go]`, [R] §2.4) — which `btn.copy` and `y` MUST use. Screen 3
 copies the run's full log as loaded, or `outputExcerpt` if unread; Screen 2 copies the resolved job
-record as JSON, byte-identical to `job get`'s `result.job`; Screen 1 copies the job `id`. Success
+record as JSON, the same value as `job get`'s `result.job` but indented as a document of its own;
+Screen 1 copies the job `id`. Success
 emits `ClipboardCopiedMsg{Bytes}`. Windows Terminal also restores selection under a held modifier
 (`[MS]`, [R] §3.3), but that exists nowhere else and MUST NOT be presented as the answer.
 

@@ -94,17 +94,21 @@ func (k KeyMap) FullHelp() [][]key.Binding {
 }
 
 // forScreen disables the bindings that do nothing on s, so the help bar spends its width
-// on the keys that work there (docs/spec/06-tui.md §5). It is for rendering only.
+// on the keys that work there, and names what Copy copies on s (docs/spec/06-tui.md §5,
+// §6.3). It is for rendering only.
 func (k KeyMap) forScreen(s screen) KeyMap {
 	var off []*key.Binding
 	switch s {
 	case screenJobs:
-		off = []*key.Binding{&k.Back, &k.Copy, &k.Follow}
+		off = []*key.Binding{&k.Back, &k.Follow}
+		k.Copy.SetHelp("y", "copy id")
 	case screenDetail:
-		off = []*key.Binding{&k.NewJob, &k.Sort, &k.Copy, &k.Follow}
+		off = []*key.Binding{&k.NewJob, &k.Sort, &k.Follow}
+		k.Copy.SetHelp("y", "copy JSON")
 	case screenRuns:
 		off = []*key.Binding{&k.NewJob, &k.Edit, &k.Sort, &k.Open, &k.ToggleEnabled, &k.Delete,
 			&k.CopyJobName, &k.CopyPrompt}
+		k.Copy.SetHelp("y", "copy output")
 	}
 	for _, b := range off {
 		b.SetEnabled(false)
