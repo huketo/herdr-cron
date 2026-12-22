@@ -37,6 +37,7 @@ make vet       # go vet ./...
 make lint      # golangci-lint run
 make check     # vet + lint + test — run this before opening a PR
 make tidy      # go mod tidy
+make demo      # re-record docs/media/demo.gif; needs vhs, and fails if the TUI drifted from the tape
 make clean
 ```
 
@@ -71,9 +72,9 @@ Two things fail CI that are easy to miss locally:
   `skills/herdr-cron/SKILL.md`, that the frontmatter and description stay inside their
   budgets, and that every bundled reference is linked from the body.
   `internal/cli/docs_test.go` walks the cobra command tree and asserts that
-  `README.md`, `README.ko.md`, `CONTRIBUTING.md`, `CONTEXT.md`, the skill, its
+  the READMEs, `docs/guide.md`, `docs/guide.ko.md`, `CONTRIBUTING.md`, `CONTEXT.md`, the skill, its
   references and every ADR name only real flags, attached to a command that actually
-  defines them — and that the READMEs mention every command path. Rename an
+  defines them — and that the guides mention every command path. Rename an
   agent-facing flag and the docs must move in the same commit. That friction is the
   feature: an agent that runs a flag we deleted gets exit 2.
 
@@ -271,7 +272,7 @@ cancelled, re-run the failed jobs instead of working around the check.
 - Fill in the PR template, including what you actually ran to verify the change. For
   anything touching the runner, the daemon or the TUI, "the tests pass" is not
   verification — say what you ran and what you saw.
-- Update `docs/spec/`, `README.md`, `README.ko.md` and `skills/herdr-cron/SKILL.md` in
+- Update `docs/spec/`, `docs/guide.md`, `docs/guide.ko.md` and `skills/herdr-cron/SKILL.md` in
   the same PR whenever you touch the CLI surface, the flags, the exit codes or the JSON
   envelope. The code, the spec, the docs and the skill must agree; the drift guards
   enforce the part of that a machine can check, and the rest is on the reviewer.

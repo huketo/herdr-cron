@@ -47,6 +47,12 @@ tidy: ## Tidy go.mod/go.sum
 .PHONY: check
 check: vet lint test ## Run every quality gate
 
+# The recording uses a new temporary directory as HOME, so it never reads your own jobs.
+# The directory is left behind; its path is printed. Needs vhs on PATH.
+.PHONY: demo
+demo: build ## Record the README's TUI demo with vhs
+	DEMO=$$(mktemp -d) && export DEMO && echo "demo HOME: $$DEMO" && vhs docs/media/demo.tape
+
 .PHONY: clean
 clean: ## Remove build artifacts
 	rm -rf bin dist coverage.out

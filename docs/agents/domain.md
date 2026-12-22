@@ -25,6 +25,7 @@ If any of these files don't exist, **proceed silently**. Don't flag their absenc
 │   ├── 0005-main-is-protected-by-a-ruleset.md
 │   ├── 0006-one-shot-jobs-are-at-jobs-with-a-lifecycle.md
 │   └── 0007-release-please-uses-a-github-app-token.md
+├── docs/guide.md       user guide, with docs/guide.ko.md
 ├── docs/spec/          normative — read README.md first
 ├── docs/research/      evidence — primary sources, pinned
 ├── internal/

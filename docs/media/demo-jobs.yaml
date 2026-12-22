@@ -1,0 +1,23 @@
+# The jobs the README demo opens with. Every command is real: `make demo` runs them.
+version: 1
+defaults:
+  timezone: local
+jobs:
+  - id: word-count
+    name: Word count
+    schedule: { every: 30m }
+    kind: shell
+    shell: { command: "wc -w *.md" }
+    cwd: ~/notes
+  - id: link-check
+    name: Link check
+    schedule: { every: 1h }
+    kind: shell
+    shell: { command: 'test -f links.txt || { echo "links.txt is missing"; exit 1; }' }
+    cwd: ~/notes
+  - id: nightly-deps
+    name: Nightly deps
+    schedule: { cron: "17 3 * * 1-5" }
+    kind: agent
+    agent: { prompt: "Audit dependencies in this repo." }
+    cwd: ~/notes
