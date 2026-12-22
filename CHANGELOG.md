@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/huketo/herdr-cron/compare/v0.3.0...v0.4.0) (2026-12-22)
+
+
+### Features
+
+* **tui:** copy job names and prompts ([#41](https://github.com/huketo/herdr-cron/issues/41)) ([fc212d2](https://github.com/huketo/herdr-cron/commit/fc212d2022fa1665a0e5d0cfb0e78fa46f1aaca8))
+
 ## [0.3.0](https://github.com/huketo/herdr-cron/compare/v0.2.4...v0.3.0) (2026-11-30)
 
 
